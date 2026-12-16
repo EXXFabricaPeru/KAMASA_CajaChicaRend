@@ -12,5 +12,7 @@ namespace Exxis.Addon.RegistroCompCCRR.CrossCutting.Model.System.Detail
         public string TransId { get; set; }
         public string TransRowId { get; set; }
         public string ReconcileAmount { get; set; }
+        public string WTCode { get; set; }
+        public string WTAmount { get; set; }
     }
 }

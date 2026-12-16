@@ -59,5 +59,6 @@ namespace Exxis.Addon.RegistroCompCCRR.CrossCutting.Model.UDO.Detail
         public double Monto { get; set; }
 
         public int CodPagoSAP { get; set; }
+        public int Sucursal { get; set; }
     }
 }

@@ -71,6 +71,7 @@ namespace Exxis.Addon.RegistroCompCCRR.Domain.Contracts
 
         IEnumerable<ORDN> RetrieveDocumentsDraft(Expression<Func<ORDN, bool>> expression = null);
         Tuple<bool, string> RegisterPurchaseInvoice(OPCH document);
+        Tuple<bool, string> RegisterPurchaseCreditNoteER(OPCH document);
 
       
     }

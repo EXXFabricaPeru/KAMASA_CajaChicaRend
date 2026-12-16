@@ -27,12 +27,15 @@ using System.Data;
 using Exxis.Addon.RegistroCompCCRR.CrossCutting.Model.System.Header;
 using Exxis.Addon.RegistroCompCCRR.CrossCutting.Model.System.Detail;
 using Newtonsoft.Json;
+using VersionDLL;
 
 namespace Exxis.Addon.RegistroCompCCRR.Data.Implements
 {
     public class RegistroComprobanteRepository : BaseRegistroComprobanteRepository
     {
         public SLConnection Login;
+        private int _sucursalPago;
+
         public RegistroComprobanteRepository(Company company) : base(company)
         {
 
@@ -235,6 +238,18 @@ namespace Exxis.Addon.RegistroCompCCRR.Data.Implements
                     openTrans.InternalReconciliationOpenTransRows.Item(cont).TransId = item.TransId.ToInt32();
                     openTrans.InternalReconciliationOpenTransRows.Item(cont).TransRowId = item.TransRowId.ToInt32();
                     openTrans.InternalReconciliationOpenTransRows.Item(cont).ReconcileAmount = item.ReconcileAmount.ToDouble();
+
+                    //if (!string.IsNullOrEmpty(item.WTCode))
+                    //{
+                    //    openTrans.InternalReconciliationOpenTransRows.Item(cont).WTCode = item.WTCode; // Asigna el código único de retención
+                    //}
+
+                    //// 2. Si la reconciliación incluye importes de retención específicos por línea:
+                    //if (item.WTAmount.HasValue && item.WTAmount.Value > 0)
+                    //{
+                    //    openTrans.InternalReconciliationOpenTransRows.Item(cont).WTAmount = item.WTAmount.ToDouble();
+                    //}
+
                     cont++;
                 }
                 //openTrans.InternalReconciliationOpenTransRows.Add();
@@ -414,7 +429,7 @@ namespace Exxis.Addon.RegistroCompCCRR.Data.Implements
             var query = "";
             if (tipo == "ER")
             {
-                query = "select R.*,V.\"DocEntry\" from \"@EXX_REDCAJA1\" R INNER JOIN \"OVPM\" V ON R.\"U_EXX_CODIGO\"=V.\"U_EXX_NUMEREND\" where  IFNULL(\"U_EXX_CODIGO\",'')='{0}'";
+                query = "select R.*,V.\"DocEntry\",V.\"BPLId\"  from \"@EXX_REDCAJA1\" R INNER JOIN \"OVPM\" V ON R.\"U_EXX_CODIGO\"=V.\"U_EXX_NUMEREND\" where  IFNULL(\"U_EXX_CODIGO\",'')='{0}'";
             }
             else
             {
@@ -431,8 +446,14 @@ namespace Exxis.Addon.RegistroCompCCRR.Data.Implements
                 line.Descripcion = recordSet.GetColumnValue("U_EXX_DESCRIPCION")?.ToString();
                 line.NombreEmpleado = recordSet.GetColumnValue("U_EXX_NOMEMP")?.ToString();
                 line.Monto = recordSet.GetColumnValue("U_EXX_MONCAJ").ToDouble();
+                
                 if (tipo == "ER")
+                {
                     line.CodPagoSAP = recordSet.GetColumnValue("DocEntry").ToInt32();
+
+                    line.Sucursal = recordSet.GetColumnValue("BPLId").ToInt32();
+                }
+                   
                 recordSet.MoveNext();
             }
 

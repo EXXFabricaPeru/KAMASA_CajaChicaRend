@@ -140,6 +140,7 @@
     <Compile Include="Model\System\Detail\DocumentLine\QUT1.cs" />
     <Compile Include="Model\System\Detail\DocumentLine\RDN1.cs" />
     <Compile Include="Model\System\Detail\DocumentLine\RIN1.cs" />
+    <Compile Include="Model\System\Detail\DocumentLine\RPC1.cs" />
     <Compile Include="Model\System\Detail\DocumentLine\RRR1.cs" />
     <Compile Include="Model\System\Detail\DocumentLine\WTQ1.cs" />
     <Compile Include="Model\System\Detail\ITR1.cs" />
@@ -158,6 +159,7 @@
     <Compile Include="Model\System\Header\Document\OQUT.cs" />
     <Compile Include="Model\System\Header\Document\ORDN.cs" />
     <Compile Include="Model\System\Header\Document\ORIN.cs" />
+    <Compile Include="Model\System\Header\Document\ORPC.cs" />
     <Compile Include="Model\System\Header\OACT.cs" />
     <Compile Include="Model\System\Header\OCST.cs" />
     <Compile Include="Model\System\Header\OITR.cs" />

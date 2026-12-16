@@ -735,6 +735,10 @@ namespace Exxis.Addon.RegistroCompCCRR.Data.Repository
             return Tuple.Create(true, "");
         }
 
+        public virtual Tuple<bool, string> RegisterDocumentCreditER(T document)
+        {
+            return Tuple.Create(true, "");
+        }
         public virtual Tuple<bool, string> RegisterDocumentDraft(T document)
         {
             return Tuple.Create(true, "");

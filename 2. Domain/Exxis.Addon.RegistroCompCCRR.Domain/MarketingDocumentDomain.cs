@@ -245,7 +245,10 @@ namespace Exxis.Addon.RegistroCompCCRR.Domain
         {
             return UnitOfWork.PurchaseInvoiceRepository.RegisterDocument(document);
         }
-
+        public Tuple<bool, string> RegisterPurchaseCreditNoteER(OPCH document)
+        {
+            return UnitOfWork.PurchaseInvoiceRepository.RegisterDocumentCreditER(document);
+        }
         public IEnumerable<OPCH> RetrievePurchaseInvoice(Expression<Func<OPCH, bool>> expression)
         {
             return UnitOfWork.PurchaseInvoiceRepository.RetrieveDocuments(expression);
