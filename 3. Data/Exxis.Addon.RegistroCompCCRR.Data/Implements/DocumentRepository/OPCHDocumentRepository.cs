@@ -84,6 +84,7 @@ namespace Exxis.Addon.RegistroCompCCRR.Data.Implements.DocumentRepository
 
                     documentLines.CostingCode = line.CentroCosto;
                     documentLines.CostingCode3 = line.CentroCosto3;
+                    documentLines.WTLiable = BoYesNoEnum.tNO;
 
                     BaseInfrastructureRepository infraRepository = new UnitOfWork(Company).InfrastructureRepository;
 

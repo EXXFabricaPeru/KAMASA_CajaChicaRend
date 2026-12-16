@@ -20,7 +20,6 @@ using Exxis.Addon.RegistroCompCCRR.CrossCutting.Model.UDO.Header;
 using Exxis.Addon.RegistroCompCCRR.CrossCutting.Utilities;
 using Exxis.Addon.RegistroCompCCRR.Data.Code;
 using Exxis.Addon.RegistroCompCCRR.Data.Repository;
-using Sap.Data.Hana;
 using System.IO;
 using System.Diagnostics;
 using System.Data;
@@ -29,7 +28,7 @@ using Exxis.Addon.RegistroCompCCRR.CrossCutting.Model.System.Detail;
 using Newtonsoft.Json;
 
 namespace Exxis.Addon.RegistroCompCCRR.Data.Implements
-{
+{ 
     public class RegistroComprobanteRepository : BaseRegistroComprobanteRepository
     {
         public SLConnection Login;
@@ -235,6 +234,18 @@ namespace Exxis.Addon.RegistroCompCCRR.Data.Implements
                     openTrans.InternalReconciliationOpenTransRows.Item(cont).TransId = item.TransId.ToInt32();
                     openTrans.InternalReconciliationOpenTransRows.Item(cont).TransRowId = item.TransRowId.ToInt32();
                     openTrans.InternalReconciliationOpenTransRows.Item(cont).ReconcileAmount = item.ReconcileAmount.ToDouble();
+
+                    //if (!string.IsNullOrEmpty(item.WTCode))
+                    //{
+                    //    openTrans.InternalReconciliationOpenTransRows.Item(cont).WTCode = item.WTCode; // Asigna el código único de retención
+                    //}
+
+                    //// 2. Si la reconciliación incluye importes de retención específicos por línea:
+                    //if (item.WTAmount.HasValue && item.WTAmount.Value > 0)
+                    //{
+                    //    openTrans.InternalReconciliationOpenTransRows.Item(cont).WTAmount = item.WTAmount.ToDouble();
+                    //}
+
                     cont++;
                 }
                 //openTrans.InternalReconciliationOpenTransRows.Add();
